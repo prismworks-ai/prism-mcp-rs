@@ -1,0 +1,12 @@
+# cargo-audit configuration, used by the Security workflow and local `cargo audit` runs.
+# Every ignore must name the advisory, say why it is accepted and when it should be revisited.
+
+[advisories]
+ignore = [
+    # RUSTSEC-2026-0543: chrono is flagged *unmaintained* (informational, not a vulnerability).
+    # No patched release exists, and chrono is a direct dependency of this crate
+    # (`chrono = { version = "0.4.20", features = ["serde"] }`), so replacing it
+    # (e.g. with `time` or `jiff`) may be a breaking API change and is left to a separate PR.
+    # Revisit when the migration lands or if a real vulnerability is filed against chrono.
+    "RUSTSEC-2026-0543",
+]

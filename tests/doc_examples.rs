@@ -236,14 +236,11 @@ fn validate_example_basic(example: &Example) -> bool {
     // More sophisticated validation could be added later
 
     // Skip examples that are clearly incomplete or test-only
-    if example.code.contains("unimplemented!")
+    let incomplete = example.code.contains("unimplemented!")
         || example.code.contains("todo!")
-        || example.code.len() < 50
-    {
-        return false;
-    }
+        || example.code.len() < 50;
 
-    true
+    !incomplete
 }
 
 fn expand_example_code(example: &Example) -> String {

@@ -158,11 +158,7 @@ impl ToolCategory {
         }
 
         // Check tags (any match is sufficient)
-        if !filter.tags.is_empty() && !filter.tags.iter().any(|tag| self.tags.contains(tag)) {
-            return false;
-        }
-
-        true
+        filter.tags.is_empty() || filter.tags.iter().any(|tag| self.tags.contains(tag))
     }
 }
 
